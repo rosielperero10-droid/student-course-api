@@ -11,6 +11,22 @@ DB_PATH = os.path.join(BASE_DIR, "campus.db")
 
 app = Flask(__name__)
 
+
+# Allow the separate Base44 frontend (any origin) to call the API (CORS).
+@app.after_request
+def add_cors_headers(resp):
+    if request.path.startswith("/api"):
+        resp.headers["Access-Control-Allow-Origin"] = "*"
+        resp.headers["Access-Control-Allow-Methods"] = "GET, POST, PUT, PATCH, DELETE, OPTIONS"
+        resp.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization"
+    return resp
+
+
+@app.route("/api/<path:_any>", methods=["OPTIONS"])
+def api_preflight(_any):
+    return ("", 204)
+
+
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 CATEGORIES = ["General", "Academic", "Event", "Urgent"]
 
@@ -159,6 +175,14 @@ def enrollment_page():
 @app.route("/announcements")
 def announcements_page():
     return render_template("announcement.html")
+
+
+# ------------------------------------------------------------------- health
+@app.get("/api")
+@app.get("/api/")
+@app.get("/api/health")
+def health():
+    return jsonify(status="ok", service="student-course-api")
 
 
 # ---------------------------------------------------------------- dashboard
