@@ -1,1 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Students | Campus Connect</title>
+  <meta name="description" content="Campus Connect is an integrated student enrollment and information system.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body data-page="students">
+  <header class="site-header">
+    <a class="brand" href="/"><span class="brand-mark">CC</span> Campus Connect</a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">Menu</button>
+    <nav class="site-nav" aria-label="Main">
+        <a href="/">Dashboard</a>
+        <a href="/students" class="active" aria-current="page">Students</a>
+        <a href="/courses">Courses</a>
+        <a href="/enrollment">Enrollment</a>
+        <a href="/announcements">Announcements</a>
+    </nav>
+  </header>
 
+  <main>
+    <div class="page-head">
+      <div><h1>Students</h1><p>Search, add and update student records.</p></div>
+      <button class="btn primary" id="add-btn">Add student</button>
+    </div>
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Search by name, email, major or ID" aria-label="Search students">
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Major</th><th>Year</th><th>Courses</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p id="empty" class="empty" hidden>No students match your search. Try a different name or add a new student.</p>
+    <dialog id="form-dialog">
+      <form method="dialog" class="form" novalidate>
+        <h2>Student</h2>
+        <label>Full name<input name="full_name" type="text" required></label>
+        <label>Email<input name="email" type="email" required></label>
+        <label>Major<input name="major" type="text" required></label>
+        <label>Year<select name="year"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+        <p class="form-error" role="alert"></p>
+        <div class="form-actions">
+          <button type="button" class="btn ghost" data-close>Cancel</button>
+          <button type="submit" class="btn primary">Save student</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='javascript/script.js') }}"></script>
+</body>
+</html>
