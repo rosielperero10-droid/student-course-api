@@ -1,1 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Announcements | Campus Connect</title>
+  <meta name="description" content="Campus Connect is an integrated student enrollment and information system.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body data-page="announcements">
+  <header class="site-header">
+    <a class="brand" href="/"><span class="brand-mark">CC</span> Campus Connect</a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">Menu</button>
+    <nav class="site-nav" aria-label="Main">
+        <a href="/">Dashboard</a>
+        <a href="/students">Students</a>
+        <a href="/courses">Courses</a>
+        <a href="/enrollment">Enrollment</a>
+        <a href="/announcements" class="active" aria-current="page">Announcements</a>
+    </nav>
+  </header>
 
+  <main>
+    <div class="page-head">
+      <div><h1>Announcements</h1><p>News and notices for students and staff.</p></div>
+      <button class="btn primary" id="add-btn">Post announcement</button>
+    </div>
+    <div class="toolbar">
+      <select id="category-filter" aria-label="Filter by category">
+        <option value="">All categories</option>
+        <option>General</option><option>Academic</option><option>Event</option><option>Urgent</option>
+      </select>
+    </div>
+    <div id="list" class="stack"></div>
+    <p id="empty" class="empty" hidden>No announcements here yet. Post one to get started.</p>
+    <dialog id="form-dialog">
+      <form method="dialog" class="form" novalidate>
+        <h2>New announcement</h2>
+        <label>Title<input name="title" type="text" required></label>
+        <label>Message<textarea name="body" rows="4" required></textarea></label>
+        <label>Category<select name="category"><option>General</option><option>Academic</option><option>Event</option><option>Urgent</option></select></label>
+        <label class="check"><input name="pinned" type="checkbox"> Pin to top</label>
+        <p class="form-error" role="alert"></p>
+        <div class="form-actions">
+          <button type="button" class="btn ghost" data-close>Cancel</button>
+          <button type="submit" class="btn primary">Post announcement</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='javascript/script.js') }}"></script>
+</body>
+</html>
