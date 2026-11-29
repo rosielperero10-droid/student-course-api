@@ -1,1 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enrollment | Campus Connect</title>
+  <meta name="description" content="Campus Connect is an integrated student enrollment and information system.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body data-page="enrollment">
+  <header class="site-header">
+    <a class="brand" href="/"><span class="brand-mark">CC</span> Campus Connect</a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">Menu</button>
+    <nav class="site-nav" aria-label="Main">
+        <a href="/">Dashboard</a>
+        <a href="/students">Students</a>
+        <a href="/courses">Courses</a>
+        <a href="/enrollment" class="active" aria-current="page">Enrollment</a>
+        <a href="/announcements">Announcements</a>
+    </nav>
+  </header>
 
+  <main>
+    <div class="page-head">
+      <div><h1>Enrollment</h1><p>Enroll students in courses, drop them, or restore a dropped course.</p></div>
+    </div>
+    <form id="enroll-form" class="panel enroll-form" novalidate>
+      <label>Student<select name="student_id" id="student-select" required></select></label>
+      <label>Course<select name="course_id" id="course-select" required></select></label>
+      <button class="btn primary" type="submit">Enroll student</button>
+      <p class="form-error" role="alert"></p>
+    </form>
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Search by student or course" aria-label="Search enrollments">
+      <select id="status-filter" aria-label="Filter by status">
+        <option value="">All statuses</option>
+        <option value="enrolled">Enrolled</option>
+        <option value="dropped">Dropped</option>
+      </select>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Student</th><th>Course</th><th>Status</th><th>Date</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p id="empty" class="empty" hidden>No enrollments found. Use the form above to enroll a student.</p>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='javascript/script.js') }}"></script>
+</body>
+</html>
