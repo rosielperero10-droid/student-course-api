@@ -1,1 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | Campus Connect</title>
+  <meta name="description" content="Campus Connect is an integrated student enrollment and information system.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body data-page="index">
+  <header class="site-header">
+    <a class="brand" href="/"><span class="brand-mark">CC</span> Campus Connect</a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">Menu</button>
+    <nav class="site-nav" aria-label="Main">
+        <a href="/" class="active" aria-current="page">Dashboard</a>
+        <a href="/students">Students</a>
+        <a href="/courses">Courses</a>
+        <a href="/enrollment">Enrollment</a>
+        <a href="/announcements">Announcements</a>
+    </nav>
+  </header>
 
+  <main>
+    <section class="hero">
+      <h1>Everything about enrollment, in one place.</h1>
+      <p>Look up students, manage courses, process enrollments and post campus announcements.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="/enrollment">Enroll a student</a>
+        <a class="btn ghost" href="/students">Browse students</a>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Campus totals">
+      <a class="stat" href="/students"><strong id="stat-students">–</strong><span>Students</span></a>
+      <a class="stat" href="/courses"><strong id="stat-courses">–</strong><span>Courses</span></a>
+      <a class="stat" href="/enrollment"><strong id="stat-enrollments">–</strong><span>Active enrollments</span></a>
+      <a class="stat" href="/announcements"><strong id="stat-announcements">–</strong><span>Announcements</span></a>
+    </section>
+
+    <div class="two-col">
+      <section>
+        <div class="section-head"><h2>Latest announcements</h2><a href="/announcements">View all</a></div>
+        <div id="home-announcements" class="stack"></div>
+      </section>
+      <section>
+        <div class="section-head"><h2>Recent enrollments</h2><a href="/enrollment">View all</a></div>
+        <div id="home-enrollments" class="stack"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='javascript/script.js') }}"></script>
+</body>
+</html>
